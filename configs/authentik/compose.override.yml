@@ -1,0 +1,18 @@
+# Place next to Authentik's official docker-compose.yml.
+# Attaches the server to Traefik's network and publishes it over HTTPS.
+services:
+  server:
+    networks:
+      - default
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.authentik.rule=Host(`auth.lab.yourdomain.com`)"
+      - "traefik.http.routers.authentik.entrypoints=websecure"
+      - "traefik.http.routers.authentik.tls=true"
+      - "traefik.http.services.authentik.loadbalancer.server.port=9000"
+
+networks:
+  proxy:
+    external: true

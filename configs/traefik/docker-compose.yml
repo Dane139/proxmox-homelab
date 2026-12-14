@@ -1,0 +1,39 @@
+services:
+  traefik:
+    image: traefik:v3
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      # Token is read from a Docker secret file, never stored in this file
+      - CF_DNS_API_TOKEN_FILE=/run/secrets/cf_api_token
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./acme:/acme
+      - ./dynamic:/dynamic:ro
+    secrets:
+      - cf_api_token
+    networks:
+      - proxy
+
+  whoami:
+    image: traefik/whoami
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.whoami.rule=Host(`whoami.lab.yourdomain.com`)"
+      - "traefik.http.routers.whoami.entrypoints=websecure"
+      - "traefik.http.routers.whoami.tls=true"
+    networks:
+      - proxy
+
+secrets:
+  cf_api_token:
+    file: ./secrets/cf_api_token   # create this file yourself; add to .gitignore
+
+networks:
+  proxy:
+    name: proxy
+    external: true   # create once: docker network create proxy

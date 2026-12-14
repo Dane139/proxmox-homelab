@@ -1,0 +1,14 @@
+# Routes a service running on another VM through Traefik (file provider)
+http:
+  routers:
+    tandoor:
+      rule: "Host(`recipes.lab.yourdomain.com`)"
+      entryPoints:
+        - websecure
+      tls: {}
+      service: tandoor
+  services:
+    tandoor:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.65:80"   # docker-apps VM
