@@ -1,0 +1,15 @@
+# Route photos.lab.yourdomain.com to Immich on another VM.
+# Remember: the backticks in Host() are required.
+http:
+  routers:
+    immich:
+      rule: "Host(`photos.lab.yourdomain.com`)"
+      entryPoints:
+        - websecure
+      tls: {}
+      service: immich
+  services:
+    immich:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.1.61:2283"

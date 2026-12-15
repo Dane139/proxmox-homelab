@@ -1,0 +1,6 @@
+# Copy to ~/.restic-env on the Immich VM, fill in, then: chmod 600 ~/.restic-env
+# Never commit the real file. Use a bucket-scoped application key, not your master key.
+export B2_ACCOUNT_ID="your-application-key-id"
+export B2_ACCOUNT_KEY="your-application-key"
+export RESTIC_PASSWORD="long-random-password-stored-in-your-password-manager"
+export RESTIC_REPOSITORY="b2:your-bucket-name:immich"
